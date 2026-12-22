@@ -8,8 +8,7 @@ An event-driven pipeline: uploading a CSV to S3 automatically triggers a Lambda 
 CSV upload → S3 (raw bucket) → triggers → Lambda (Python) → S3 (clean bucket)
 ```
 
-![Lambda trigger](images/trigger.png)
-
+![Lambda trigger](trigger.png)
 ## How it works
 
 1. A CSV file is uploaded to the **raw** S3 bucket.
@@ -17,8 +16,8 @@ CSV upload → S3 (raw bucket) → triggers → Lambda (Python) → S3 (clean bu
 3. Lambda reads the file, removes invalid rows, and writes `clean_<filename>` to the **clean** bucket.
 4. The row counts are logged to CloudWatch.
 
-![Raw bucket](images/raw-bucket.png)
-![Clean bucket](images/clean-bucket.png)
+![Raw bucket](raw-bucket.png)
+![Clean bucket](clean-bucket.png)
 
 ## Cleaning rules
 
